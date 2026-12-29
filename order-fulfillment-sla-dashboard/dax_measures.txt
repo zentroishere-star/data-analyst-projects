@@ -1,0 +1,8 @@
+Power BI DAX Measures — Order Fulfillment & SLA Dashboard
+Total Orders = COUNTROWS(Orders)
+Delayed Orders = CALCULATE([Total Orders], Orders[status] = "Delayed")
+On-Time Orders = CALCULATE([Total Orders], Orders[on_time] = "Yes")
+SLA % = DIVIDE([On-Time Orders], [Total Orders], 0)
+Total Order Value = SUM(Orders[order_value])
+Avg Delay Days = AVERAGE(Orders[delay_days])
+Delayed Value = CALCULATE([Total Order Value], Orders[status] = "Delayed")

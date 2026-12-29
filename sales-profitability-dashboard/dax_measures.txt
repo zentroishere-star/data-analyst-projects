@@ -1,0 +1,7 @@
+Power BI DAX Measures — Sales & Profitability Dashboard
+Total Revenue = SUM(Sales[revenue])
+Total Profit = SUM(Sales[profit])
+Profit Margin % = DIVIDE([Total Profit], [Total Revenue], 0)
+Total Orders = COUNTROWS(Sales)
+Avg Order Value = DIVIDE([Total Revenue], [Total Orders], 0)
+Revenue LY = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
